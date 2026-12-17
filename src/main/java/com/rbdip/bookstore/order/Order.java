@@ -5,8 +5,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Намеренно денормализованная сущность: хранит "сырые" контактные данные
@@ -37,6 +42,12 @@ public class Order {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt = Instant.now();
 
+    // Запись внешнего ключа остаётся за OrderItem.orderId.
+    @OneToMany
+    @JoinColumn(name = "order_id", insertable = false, updatable = false)
+    @OrderBy("id ASC")
+    private List<OrderItem> items = new ArrayList<>();
+
     protected Order() {
         // for JPA
     }
@@ -50,6 +61,10 @@ public class Order {
 
     public Long getId() {
         return id;
+    }
+
+    public List<OrderItem> getItems() {
+        return List.copyOf(items);
     }
 
     public String getCustomerFullName() {

@@ -1,40 +1,30 @@
 package com.rbdip.bookstore.review;
 
-import com.rbdip.bookstore.order.OrderItemRepository;
-import com.rbdip.bookstore.order.OrderRepository;
+import com.rbdip.bookstore.purchase.PurchaseLookup;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-/**
- * Намеренная архитектурная связанность: чтобы проверить, что автор отзыва
- * действительно покупал товар, сервис напрямую лезет во внутренние
- * репозитории пакета order, вместо обращения через выделенный контракт
- * (интерфейс/событие). Это цель для выделения модуля review по Strangler
- * Fig в ЛР4 - после рефакторинга ArchitectureRulesTest (пакет reference)
- * должен зафиксировать отсутствие такой зависимости.
- */
 @Service
 public class ReviewService {
 
-    private final ReviewRepository reviewRepository;
-    private final OrderRepository orderRepository;
-    private final OrderItemRepository orderItemRepository;
+    private static final Logger LOG = LoggerFactory.getLogger(ReviewService.class);
 
-    public ReviewService(
-            final ReviewRepository reviewRepository,
-            final OrderRepository orderRepository,
-            final OrderItemRepository orderItemRepository) {
+    private final ReviewRepository reviewRepository;
+    private final PurchaseLookup purchases;
+
+    public ReviewService(final ReviewRepository reviewRepository, final PurchaseLookup purchases) {
         this.reviewRepository = reviewRepository;
-        this.orderRepository = orderRepository;
-        this.orderItemRepository = orderItemRepository;
+        this.purchases = purchases;
     }
 
     public Review addReview(final Long productId, final String authorName, final Integer rating, final String comment) {
-        // NB: в текущей "грязной" версии verifiedPurchase не используется дальше,
-        // но сам факт прямого обращения к order-репозиториям отсюда - и есть
-        // намеренная связанность, которую нужно устранить.
-        final boolean verifiedPurchase = !orderRepository.findAll().isEmpty()
-                && !orderItemRepository.findAll().isEmpty();
+        // Совпадение по имени не доказывает покупку и не ограничивает публикацию.
+        if (LOG.isDebugEnabled() && authorName != null && !authorName.isBlank()) {
+            LOG.debug("Review for product {} matches a purchase: {}", productId,
+                    purchases.hasMatchingPurchase(productId, authorName));
+        }
         final Review review = new Review(productId, authorName == null ? "anonymous" : authorName, rating, comment);
         return reviewRepository.save(review);
     }
