@@ -37,7 +37,7 @@ public class OrderItem {
         // for JPA
     }
 
-    public OrderItem(Long orderId, String productName, BigDecimal productPrice, Integer quantity) {
+    public OrderItem(final Long orderId, final String productName, final BigDecimal productPrice, final Integer quantity) {
         this.orderId = orderId;
         this.productName = productName;
         this.productPrice = productPrice;

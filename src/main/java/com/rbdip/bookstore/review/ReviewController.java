@@ -15,22 +15,22 @@ public class ReviewController {
 
     private final ReviewService reviewService;
 
-    public ReviewController(ReviewService reviewService) {
+    public ReviewController(final ReviewService reviewService) {
         this.reviewService = reviewService;
     }
 
     @PostMapping("/products/{productId}/reviews")
     @ResponseStatus(HttpStatus.CREATED)
-    public Map<String, Object> addReview(@PathVariable Long productId, @RequestBody Map<String, Object> body) {
-        String authorName = (String) body.get("authorName");
-        Integer rating = (Integer) body.get("rating");
-        String comment = (String) body.get("comment");
-        Review review = reviewService.addReview(productId, authorName, rating, comment);
+    public Map<String, Object> addReview(@PathVariable final Long productId, @RequestBody final Map<String, Object> body) {
+        final String authorName = (String) body.get("authorName");
+        final Integer rating = (Integer) body.get("rating");
+        final String comment = (String) body.get("comment");
+        final Review review = reviewService.addReview(productId, authorName, rating, comment);
         return Map.of("id", review.getId());
     }
 
     @GetMapping("/products/{productId}/reviews")
-    public List<Map<String, Object>> listReviews(@PathVariable Long productId) {
+    public List<Map<String, Object>> listReviews(@PathVariable final Long productId) {
         return reviewService.listReviews(productId).stream()
                 .map(r -> Map.<String, Object>of(
                         "authorName", r.getAuthorName(),

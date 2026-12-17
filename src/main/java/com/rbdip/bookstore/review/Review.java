@@ -34,7 +34,7 @@ public class Review {
         // for JPA
     }
 
-    public Review(Long productId, String authorName, Integer rating, String comment) {
+    public Review(final Long productId, final String authorName, final Integer rating, final String comment) {
         this.productId = productId;
         this.authorName = authorName;
         this.rating = rating;

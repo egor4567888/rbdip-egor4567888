@@ -15,17 +15,17 @@ public class ProductController {
 
     private final ProductRepository productRepository;
 
-    public ProductController(ProductRepository productRepository) {
+    public ProductController(final ProductRepository productRepository) {
         this.productRepository = productRepository;
     }
 
     @PostMapping("/products")
     @ResponseStatus(HttpStatus.CREATED)
-    public Map<String, Object> createProduct(@RequestBody Map<String, Object> body) {
-        String name = (String) body.get("name");
-        BigDecimal price = new BigDecimal(body.get("price").toString());
-        String description = (String) body.get("description");
-        Product saved = productRepository.save(new Product(name, price, description));
+    public Map<String, Object> createProduct(@RequestBody final Map<String, Object> body) {
+        final String name = (String) body.get("name");
+        final BigDecimal price = new BigDecimal(body.get("price").toString());
+        final String description = (String) body.get("description");
+        final Product saved = productRepository.save(new Product(name, price, description));
         return Map.of("id", saved.getId(), "name", saved.getName());
     }
 

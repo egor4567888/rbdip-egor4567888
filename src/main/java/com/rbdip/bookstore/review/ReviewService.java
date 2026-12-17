@@ -21,25 +21,25 @@ public class ReviewService {
     private final OrderItemRepository orderItemRepository;
 
     public ReviewService(
-            ReviewRepository reviewRepository,
-            OrderRepository orderRepository,
-            OrderItemRepository orderItemRepository) {
+            final ReviewRepository reviewRepository,
+            final OrderRepository orderRepository,
+            final OrderItemRepository orderItemRepository) {
         this.reviewRepository = reviewRepository;
         this.orderRepository = orderRepository;
         this.orderItemRepository = orderItemRepository;
     }
 
-    public Review addReview(Long productId, String authorName, Integer rating, String comment) {
+    public Review addReview(final Long productId, final String authorName, final Integer rating, final String comment) {
         // NB: в текущей "грязной" версии verifiedPurchase не используется дальше,
         // но сам факт прямого обращения к order-репозиториям отсюда - и есть
         // намеренная связанность, которую нужно устранить.
-        boolean verifiedPurchase = !orderRepository.findAll().isEmpty()
+        final boolean verifiedPurchase = !orderRepository.findAll().isEmpty()
                 && !orderItemRepository.findAll().isEmpty();
-        Review review = new Review(productId, authorName == null ? "anonymous" : authorName, rating, comment);
+        final Review review = new Review(productId, authorName == null ? "anonymous" : authorName, rating, comment);
         return reviewRepository.save(review);
     }
 
-    public List<Review> listReviews(Long productId) {
+    public List<Review> listReviews(final Long productId) {
         return reviewRepository.findByProductId(productId);
     }
 }

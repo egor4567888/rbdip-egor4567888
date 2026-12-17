@@ -28,7 +28,7 @@ public class Product {
         // for JPA
     }
 
-    public Product(String name, BigDecimal price, String description) {
+    public Product(final String name, final BigDecimal price, final String description) {
         this.name = name;
         this.price = price;
         this.description = description;

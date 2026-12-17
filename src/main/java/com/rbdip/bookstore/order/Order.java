@@ -41,7 +41,7 @@ public class Order {
         // for JPA
     }
 
-    public Order(String customerFullName, String customerAddress, String customerPhone, String status) {
+    public Order(final String customerFullName, final String customerAddress, final String customerPhone, final String status) {
         this.customerFullName = customerFullName;
         this.customerAddress = customerAddress;
         this.customerPhone = customerPhone;
